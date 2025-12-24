@@ -54,16 +54,17 @@ public class CarController : MonoBehaviour
 
     void GetInputs()
     {
-        // Replace with received data from websocket 
-        moveInput = Input.GetAxis("Vertical");
-        steerInput = Input.GetAxis("Horizontal");
+        moveInput = WebSocketInput.Instance.moveInput;
+        steerInput = WebSocketInput.Instance.steerInput;
+        Debug.Log("move: " + moveInput);
+        Debug.Log("steer: " + steerInput);
     }
 
     void Move()
     {
         foreach (var wheel in wheels)
         {
-            wheel.wheelCollider.motorTorque = moveInput * 6000 * maxAcceleration * Time.deltaTime;
+            wheel.wheelCollider.motorTorque = moveInput * 6000 * maxAcceleration;
         }
     }
 
@@ -82,19 +83,14 @@ public class CarController : MonoBehaviour
     void Brake()
     {
         // change this to: mouth closed -> brake, after it stops completely, change to moving backwards.
-        if (Input.GetKey(KeyCode.Space))
+        bool braking = WebSocketInput.Instance != null &&
+                WebSocketInput.Instance.brake;
+
+        foreach (var wheel in wheels)
         {
-            foreach (var wheel in wheels)
-            {
-                wheel.wheelCollider.brakeTorque = 3000 * brakeAcceleration * Time.deltaTime;
-            }
-        }
-        else
-        {
-            foreach (var wheel in wheels)
-            {
-                wheel.wheelCollider.brakeTorque = 0;
-            }
+            wheel.wheelCollider.brakeTorque = braking
+                ? 3000 * brakeAcceleration * Time.deltaTime
+                : 0;
         }
     }
 
