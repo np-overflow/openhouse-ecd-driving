@@ -45,7 +45,7 @@ public class CarController : MonoBehaviour
         AnimatedWheels();
     }
 
-    void LateUpdate()
+    void FixedUpdate()
     {
         Move();
         Steer();
@@ -62,9 +62,13 @@ public class CarController : MonoBehaviour
 
     void Move()
     {
+        bool braking = WebSocketInput.Instance != null &&
+                       WebSocketInput.Instance.brake;
+
         foreach (var wheel in wheels)
         {
-            wheel.wheelCollider.motorTorque = moveInput * 6000 * maxAcceleration;
+            wheel.wheelCollider.motorTorque =
+                braking ? 0f : moveInput * maxAcceleration;
         }
     }
 
@@ -82,15 +86,13 @@ public class CarController : MonoBehaviour
 
     void Brake()
     {
-        // change this to: mouth closed -> brake, after it stops completely, change to moving backwards.
         bool braking = WebSocketInput.Instance != null &&
-                WebSocketInput.Instance.brake;
+                       WebSocketInput.Instance.brake;
 
         foreach (var wheel in wheels)
         {
-            wheel.wheelCollider.brakeTorque = braking
-                ? 3000 * brakeAcceleration * Time.deltaTime
-                : 0;
+            wheel.wheelCollider.brakeTorque =
+                braking ? brakeAcceleration : 0f;
         }
     }
 
