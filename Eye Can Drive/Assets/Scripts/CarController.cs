@@ -21,10 +21,13 @@ public class CarController : MonoBehaviour
     public float maxAcceleration = 30.0f;
     public float brakeAcceleration = 50.0f;
     public float maxSpeedKmh = 60f;
+    public float currentSpeedKmh = 0f;
 
     public float radius = 6.0f;
     public float turnSensitivity = 1.0f;
     //public float maxSteerAngle = 30.0f;
+
+    public float downForce;
 
     public Vector3 _centerOfMass;
 
@@ -52,6 +55,7 @@ public class CarController : MonoBehaviour
         Move();
         Steer();
         Brake();
+        addDownForce();
     }
 
     void GetInputs()
@@ -69,7 +73,7 @@ public class CarController : MonoBehaviour
         bool braking = WebSocketInput.Instance != null &&
                        WebSocketInput.Instance.brake;
 
-        float currentSpeedKmh = carRb.linearVelocity.magnitude * 3.6f;
+        currentSpeedKmh = carRb.linearVelocity.magnitude * 3.6f;
 
         foreach (var wheel in wheels)
         {
@@ -101,6 +105,11 @@ public class CarController : MonoBehaviour
             wheels[0].wheelCollider.steerAngle = 0f;
             wheels[1].wheelCollider.steerAngle = 0f;
         }
+    }
+
+    void addDownForce()
+    {
+        carRb.AddForce(-transform.up * downForce * carRb.linearVelocity.magnitude);
     }
 
     void Brake()
