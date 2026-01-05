@@ -21,7 +21,7 @@ public class CarController : MonoBehaviour
     public float maxAcceleration = 30.0f;
     public float brakeAcceleration = 50.0f;
 
-    public float turnSensitivity = 1.6f;
+    public float turnSensitivity = 1.0f;
     public float maxSteerAngle = 30.0f;
 
     public Vector3 _centerOfMass;
@@ -54,8 +54,10 @@ public class CarController : MonoBehaviour
 
     void GetInputs()
     {
-        moveInput = WebSocketInput.Instance.moveInput;
-        steerInput = WebSocketInput.Instance.steerInput;
+        //moveInput = WebSocketInput.Instance.moveInput;
+        //steerInput = WebSocketInput.Instance.steerInput;
+        moveInput = Input.GetAxis("Vertical");
+        steerInput = Input.GetAxis("Horizontal");
         Debug.Log("move: " + moveInput);
         Debug.Log("steer: " + steerInput);
     }
@@ -68,7 +70,7 @@ public class CarController : MonoBehaviour
         foreach (var wheel in wheels)
         {
             wheel.wheelCollider.motorTorque =
-                braking ? 0f : moveInput * maxAcceleration;
+                braking ? 0f : moveInput * 600 * maxAcceleration * Time.deltaTime;
         }
     }
 
