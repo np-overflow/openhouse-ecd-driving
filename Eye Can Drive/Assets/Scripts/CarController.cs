@@ -20,9 +20,11 @@ public class CarController : MonoBehaviour
 
     public float maxAcceleration = 30.0f;
     public float brakeAcceleration = 50.0f;
+    public float maxSpeedKmh = 60f;
 
+    public float radius = 6.0f;
     public float turnSensitivity = 1.0f;
-    public float maxSteerAngle = 30.0f;
+    //public float maxSteerAngle = 30.0f;
 
     public Vector3 _centerOfMass;
 
@@ -67,22 +69,37 @@ public class CarController : MonoBehaviour
         bool braking = WebSocketInput.Instance != null &&
                        WebSocketInput.Instance.brake;
 
+        float currentSpeedKmh = carRb.linearVelocity.magnitude * 3.6f;
+
         foreach (var wheel in wheels)
         {
-            wheel.wheelCollider.motorTorque =
-                braking ? 0f : moveInput * 600 * maxAcceleration * Time.deltaTime;
+            if (currentSpeedKmh < maxSpeedKmh || moveInput < 0f)
+            {
+                wheel.wheelCollider.motorTorque =
+                    moveInput * 600 * maxAcceleration * Time.deltaTime;
+            } else
+            {
+                wheel.wheelCollider.motorTorque = 0f;
+            }
         }
     }
 
     void Steer()
     {
-        foreach(var wheel in wheels)
+        if (steerInput > 0) // turning right
         {
-            if (wheel.axel == Axel.Front)
-            {
-                var _steerAngle = steerInput * turnSensitivity * maxSteerAngle;
-                wheel.wheelCollider.steerAngle = Mathf.Lerp(wheel.wheelCollider.steerAngle, _steerAngle, 0.6f);
-            }
+            wheels[0].wheelCollider.steerAngle = Mathf.Rad2Deg * Mathf.Atan(2.55f / (radius + (1.5f / 2))) * steerInput * turnSensitivity;
+            wheels[1].wheelCollider.steerAngle = Mathf.Rad2Deg * Mathf.Atan(2.55f / (radius - (1.5f / 2))) * steerInput * turnSensitivity;
+        }
+        else if (steerInput < 0) // turning left
+        {
+            wheels[0].wheelCollider.steerAngle = Mathf.Rad2Deg * Mathf.Atan(2.55f / (radius - (1.5f / 2))) * steerInput * turnSensitivity;
+            wheels[1].wheelCollider.steerAngle = Mathf.Rad2Deg * Mathf.Atan(2.55f / (radius + (1.5f / 2))) * steerInput * turnSensitivity;
+        }
+        else
+        {
+            wheels[0].wheelCollider.steerAngle = 0f;
+            wheels[1].wheelCollider.steerAngle = 0f;
         }
     }
 
