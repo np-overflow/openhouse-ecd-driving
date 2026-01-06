@@ -1469,9 +1469,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f16e205041c7034e9c97c19b6d2a741, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarController
+  webSocket: 1
+  manualStop: 0
   maxAcceleration: 20
   brakeAcceleration: 50
-  maxSpeedKmh: 150
+  maxSpeedKmh: 170
   currentSpeedKmh: 0
   radius: 6
   turnSensitivity: 1
