@@ -38,6 +38,10 @@ public class CarController : MonoBehaviour
 
     private Rigidbody carRb;
 
+    private Vector3 teleportPosition = new Vector3(-191.1f, 28.59f, 90.65f);
+    private Quaternion teleportRotation = Quaternion.Euler(0f, -90f, 0f);
+
+
     void Start()
     {
         carRb = GetComponent<Rigidbody>();
@@ -56,6 +60,8 @@ public class CarController : MonoBehaviour
         Steer();
         Brake();
         addDownForce();
+        Teleport();
+
     }
 
     void GetInputs()
@@ -133,6 +139,20 @@ public class CarController : MonoBehaviour
             wheel.wheelCollider.GetWorldPose(out pos, out rot);
             wheel.wheelModel.transform.position = pos;
             wheel.wheelModel.transform.rotation = rot;
+        }
+    }
+
+    void Teleport()
+    {
+        if (transform.position.y < 0f)
+        {
+            transform.SetPositionAndRotation(teleportPosition, teleportRotation);
+
+            if (carRb != null)
+            {
+                carRb.linearVelocity = Vector3.zero;
+                carRb.angularVelocity = Vector3.zero;
+            }
         }
     }
 }
