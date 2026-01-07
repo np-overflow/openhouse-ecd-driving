@@ -18,9 +18,11 @@ public class CarController : MonoBehaviour
         public Axel axel;
     }
 
+    public bool webSocket = false;
+    public bool manualStop = false;
+
     public float maxAcceleration = 30.0f;
-    public float brakeAcceleration = 50.0f;
-    public float maxSpeedKmh = 60f;
+    public float maxSpeedKmh = 170f;
     public float currentSpeedKmh = 0f;
 
     public float radius = 6.0f;
@@ -43,6 +45,9 @@ public class CarController : MonoBehaviour
     
 
 
+
+    
+
     void Start()
     {
         carRb = GetComponent<Rigidbody>();
@@ -59,27 +64,33 @@ public class CarController : MonoBehaviour
     {
         Move();
         Steer();
-        Brake();
         addDownForce();
         Teleport();
-
     }
 
     void GetInputs()
     {
-        //moveInput = WebSocketInput.Instance.moveInput;
-        //steerInput = WebSocketInput.Instance.steerInput;
-        moveInput = Input.GetAxis("Vertical");
-        steerInput = Input.GetAxis("Horizontal");
+        if (manualStop)
+        {
+            moveInput = 0f;
+            steerInput = 0f;
+        } 
+        else if (webSocket)
+        {
+            moveInput = WebSocketInput.Instance.moveInput;
+            steerInput = WebSocketInput.Instance.steerInput;
+        }
+        else
+        {
+            moveInput = Input.GetAxis("Vertical");
+            steerInput = Input.GetAxis("Horizontal");
+        }
         Debug.Log("move: " + moveInput);
         Debug.Log("steer: " + steerInput);
     }
 
     void Move()
     {
-        bool braking = WebSocketInput.Instance != null &&
-                       WebSocketInput.Instance.brake;
-
         currentSpeedKmh = carRb.linearVelocity.magnitude * 3.6f;
 
         foreach (var wheel in wheels)
@@ -119,18 +130,6 @@ public class CarController : MonoBehaviour
         carRb.AddForce(-transform.up * downForce * carRb.linearVelocity.magnitude);
     }
 
-    void Brake()
-    {
-        bool braking = WebSocketInput.Instance != null &&
-                       WebSocketInput.Instance.brake;
-
-        foreach (var wheel in wheels)
-        {
-            wheel.wheelCollider.brakeTorque =
-                braking ? brakeAcceleration : 0f;
-        }
-    }
-
     void AnimatedWheels()
     {
         foreach (var wheel in wheels)
@@ -156,4 +155,5 @@ public class CarController : MonoBehaviour
             }
         }
     }
+    
 }

@@ -47,7 +47,6 @@ public class WebSocketInput : MonoBehaviour
             var data = JsonUtility.FromJson<CarInputData>(message);
             moveInput = data.move;
             steerInput = data.steer;
-            brake = data.brake;
         };
 
         websocket.OnError += (e) =>
