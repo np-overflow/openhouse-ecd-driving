@@ -47,6 +47,7 @@ public class CarController : MonoBehaviour
     {
         carRb = GetComponent<Rigidbody>();
         carRb.centerOfMass = _centerOfMass;
+        carRb.angularDamping = 1f;
     }
 
     void Update()
@@ -61,6 +62,7 @@ public class CarController : MonoBehaviour
         Steer();
         addDownForce();
         Teleport();
+        StabilityControl();
     }
 
     void GetInputs()
@@ -122,7 +124,8 @@ public class CarController : MonoBehaviour
 
     void addDownForce()
     {
-        carRb.AddForce(-transform.up * downForce * carRb.linearVelocity.magnitude);
+        float speed = carRb.linearVelocity.magnitude;
+        carRb.AddForce(-transform.up * downForce * speed * speed);
     }
 
     void AnimatedWheels()
@@ -150,5 +153,16 @@ public class CarController : MonoBehaviour
             }
         }
     }
-    
+
+    void StabilityControl()
+    {
+        Vector3 localVel = transform.InverseTransformDirection(carRb.linearVelocity);
+        float yawRate = carRb.angularVelocity.y;
+
+        // If sliding sideways, counter yaw
+        float correction = Mathf.Clamp(-yawRate * Mathf.Abs(localVel.z), -1f, 1f);
+
+        carRb.AddTorque(Vector3.up * correction * 500f);
+    }
+
 }
