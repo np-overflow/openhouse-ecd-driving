@@ -1441,16 +1441,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarController
   webSocket: 0
   manualStop: 0
-<<<<<<< HEAD
   maxAcceleration: 50
   maxSpeedKmh: 130
-=======
-  maxAcceleration: 40
-  maxSpeedKmh: 140
->>>>>>> 22e0bad65e2b716160067b48f1665fa027001fb1
   currentSpeedKmh: 0
   radius: 6
-  turnSensitivity: 0.6
+  turnSensitivity: 0.5
   downForce: 50
   _centerOfMass: {x: 0, y: 0, z: 0}
   wheels:
