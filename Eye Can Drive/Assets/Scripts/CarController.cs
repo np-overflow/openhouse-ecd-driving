@@ -40,8 +40,8 @@ public class CarController : MonoBehaviour
 
     private Rigidbody carRb;
 
-    private Vector3 teleportPosition = new Vector3(-191.1f, 28.59f, 90.65f);
-    private Quaternion teleportRotation = Quaternion.Euler(0f, -90f, 0f);
+    private Vector3 teleportPosition = new Vector3(-261.375f, 52.52f, 80.81799f);
+    private Quaternion teleportRotation = Quaternion.Euler(0f, 19.267f, 0f);
     
 
 
