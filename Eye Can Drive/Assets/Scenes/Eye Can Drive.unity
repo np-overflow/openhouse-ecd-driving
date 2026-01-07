@@ -1444,7 +1444,7 @@ MonoBehaviour:
   maxSpeedKmh: 150
   currentSpeedKmh: 0
   radius: 6
-  turnSensitivity: 1
+  turnSensitivity: 0.5
   downForce: 50
   _centerOfMass: {x: 0, y: 0, z: 0}
   wheels:
