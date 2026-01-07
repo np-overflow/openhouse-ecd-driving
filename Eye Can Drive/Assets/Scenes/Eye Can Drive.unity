@@ -1441,8 +1441,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarController
   webSocket: 0
   manualStop: 0
-  maxAcceleration: 20
-  maxSpeedKmh: 150
+  maxAcceleration: 50
+  maxSpeedKmh: 130
   currentSpeedKmh: 0
   radius: 6
   turnSensitivity: 0.5
