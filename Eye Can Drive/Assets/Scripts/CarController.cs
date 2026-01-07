@@ -22,7 +22,6 @@ public class CarController : MonoBehaviour
     public bool manualStop = false;
 
     public float maxAcceleration = 30.0f;
-    public float brakeAcceleration = 50.0f;
     public float maxSpeedKmh = 170f;
     public float currentSpeedKmh = 0f;
 
@@ -45,6 +44,9 @@ public class CarController : MonoBehaviour
     private Quaternion teleportRotation = Quaternion.Euler(0f, -90f, 0f);
 
 
+
+    
+
     void Start()
     {
         carRb = GetComponent<Rigidbody>();
@@ -63,7 +65,6 @@ public class CarController : MonoBehaviour
         Steer();
         addDownForce();
         Teleport();
-
     }
 
     void GetInputs()
@@ -153,4 +154,5 @@ public class CarController : MonoBehaviour
             }
         }
     }
+    
 }
