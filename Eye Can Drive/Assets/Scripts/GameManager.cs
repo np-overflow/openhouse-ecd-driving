@@ -14,21 +14,10 @@ public class GameManager : MonoBehaviour
 
     public float vehicleSpeed;
 
-    WebSocket websocket;
-
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    async void Start()
+    void Start()
     {
-        websocket = new WebSocket("ws://localhost:8765");
 
-        websocket.OnOpen += () =>
-        {
-            Debug.Log("Connected!");
-        };
-
-        await websocket.Connect();
-
-        SendMessage("captcha");
     }
 
     void FixedUpdate()
@@ -42,20 +31,6 @@ public class GameManager : MonoBehaviour
         desiredPos = startPos - endPos;
         float temp = vehicleSpeed / 180;
         needle.transform.eulerAngles = new Vector3(0, 0, (startPos - temp * desiredPos));
-    }
-
-    public async void SendMessage(string msg)
-    {
-        if (websocket.State == WebSocketState.Open)
-        {
-            await websocket.SendText(msg);
-            Debug.Log("Sent: " + msg);
-        }
-    }
-
-    void Update()
-    {
-        websocket?.DispatchMessageQueue(); // REQUIRED for WebGL
     }
 }
 
