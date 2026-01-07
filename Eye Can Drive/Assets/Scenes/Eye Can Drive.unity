@@ -149,15 +149,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1880317207959290724, guid: c4cad50aa03bbca42938fe318344950b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -373.51
+      value: -563.8
       objectReference: {fileID: 0}
     - target: {fileID: 1880317207959290724, guid: c4cad50aa03bbca42938fe318344950b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 24.74
+      value: 39.19
       objectReference: {fileID: 0}
     - target: {fileID: 1880317207959290724, guid: c4cad50aa03bbca42938fe318344950b, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 74.7
+      value: 111.09
       objectReference: {fileID: 0}
     - target: {fileID: 1880317207959290724, guid: c4cad50aa03bbca42938fe318344950b, type: 3}
       propertyPath: m_LocalRotation.w
@@ -785,15 +785,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ac70b27e258f7d046a2ebc25cd13984b, type: 3}
       propertyPath: m_LocalScale.x
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ac70b27e258f7d046a2ebc25cd13984b, type: 3}
       propertyPath: m_LocalScale.y
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ac70b27e258f7d046a2ebc25cd13984b, type: 3}
       propertyPath: m_LocalScale.z
-      value: 20
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ac70b27e258f7d046a2ebc25cd13984b, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1439,11 +1439,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f16e205041c7034e9c97c19b6d2a741, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarController
-  webSocket: 1
+  webSocket: 0
   manualStop: 0
   maxAcceleration: 20
-  brakeAcceleration: 50
-  maxSpeedKmh: 170
+  maxSpeedKmh: 150
   currentSpeedKmh: 0
   radius: 6
   turnSensitivity: 0.5
