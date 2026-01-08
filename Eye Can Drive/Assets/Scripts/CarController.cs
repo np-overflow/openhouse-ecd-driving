@@ -18,6 +18,8 @@ public class CarController : MonoBehaviour
         public Axel axel;
     }
 
+    public CarLights carLights;
+
     public bool webSocket = false;
     public bool manualStop = false;
 
@@ -85,10 +87,25 @@ public class CarController : MonoBehaviour
             if (earSmallMode)
             {
                 steerInput = WebSocketInput.Instance.steerInputS;
+                if (WebSocketInput.Instance.alertS == 1)
+                {
+                    carLights.turnOnLights();
+                } else
+                {
+                    carLights.turnOffLights();
+                }
             } 
             else
             {
                 steerInput = WebSocketInput.Instance.steerInputL;
+                if (WebSocketInput.Instance.alertL == 1)
+                {
+                    carLights.turnOnLights();
+                }
+                else
+                {
+                    carLights.turnOffLights();
+                }
             }
         }
         else

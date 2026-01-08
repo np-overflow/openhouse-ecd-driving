@@ -9,6 +9,8 @@ public class CarInputData
     public float move;
     public float steer_s;
     public float steer_l;
+    public int alert_s;
+    public int alert_l;
 }
 
 public class WebSocketInput : MonoBehaviour
@@ -18,7 +20,8 @@ public class WebSocketInput : MonoBehaviour
     public float moveInput;
     public float steerInputS;
     public float steerInputL;
-    public bool brake;
+    public int alertS;
+    public int alertL;
 
     public static WebSocket websocket;
 
@@ -49,6 +52,8 @@ public class WebSocketInput : MonoBehaviour
             moveInput = data.move;
             steerInputS = data.steer_s;
             steerInputL = data.steer_l;
+            alertS = data.alert_s;
+            alertL = data.alert_l;
         };
 
         websocket.OnError += (e) =>
