@@ -2,6 +2,7 @@ using UnityEngine;
 using NativeWebSocket;
 using System;
 using System.Text;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -17,7 +18,6 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
     }
 
     void FixedUpdate()
@@ -31,6 +31,20 @@ public class GameManager : MonoBehaviour
         desiredPos = startPos - endPos;
         float temp = vehicleSpeed / 180;
         needle.transform.eulerAngles = new Vector3(0, 0, (startPos - temp * desiredPos));
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            Reset();
+        }
+    }
+
+    public void Reset()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        //Car.GameResetTele();
     }
 }
 

@@ -10,6 +10,10 @@ public class CameraFollow : MonoBehaviour
 
     public Transform carTarget;
 
+    void Start()
+    {
+        carTarget = FindFirstObjectByType<CarController>().transform;
+    }
     void FixedUpdate()
     {
         FollowTarget();

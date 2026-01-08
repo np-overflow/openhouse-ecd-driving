@@ -7,8 +7,8 @@ using UnityEngine;
 public class CarInputData
 {
     public float move;
-    public float steer;
-    public bool brake;
+    public float steer_s;
+    public float steer_l;
 }
 
 public class WebSocketInput : MonoBehaviour
@@ -16,7 +16,8 @@ public class WebSocketInput : MonoBehaviour
     public static WebSocketInput Instance;
 
     public float moveInput;
-    public float steerInput;
+    public float steerInputS;
+    public float steerInputL;
     public bool brake;
 
     private WebSocket websocket;
@@ -32,7 +33,7 @@ public class WebSocketInput : MonoBehaviour
         }
 
         Instance = this;
-        DontDestroyOnLoad(gameObject);
+        //DontDestroyOnLoad(gameObject);
 
         websocket = new WebSocket("ws://127.0.0.1:8765");
 
@@ -46,7 +47,8 @@ public class WebSocketInput : MonoBehaviour
             var message = Encoding.UTF8.GetString(bytes);
             var data = JsonUtility.FromJson<CarInputData>(message);
             moveInput = data.move;
-            steerInput = data.steer;
+            steerInputS = data.steer_s;
+            steerInputL = data.steer_l;
         };
 
         websocket.OnError += (e) =>

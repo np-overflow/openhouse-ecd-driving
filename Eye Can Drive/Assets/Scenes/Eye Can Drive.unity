@@ -2182,7 +2182,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WebSocketInput
   moveInput: 0
-  steerInput: 0
+  steerInputS: 0
+  steerInputL: 0
   brake: 0
 --- !u!114 &2040478384
 MonoBehaviour:
@@ -2196,13 +2197,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f16e205041c7034e9c97c19b6d2a741, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarController
-  webSocket: 0
+  webSocket: 1
   manualStop: 0
   maxAcceleration: 40
   maxSpeedKmh: 140
   currentSpeedKmh: 0
   radius: 6
-  turnSensitivity: 0.5
+  turnSensitivity: 0.7
+  earSmallMode: 1
   downForce: 0.6
   _centerOfMass: {x: 0, y: 0, z: 0}
   wheels:

@@ -29,6 +29,8 @@ public class CarController : MonoBehaviour
     public float turnSensitivity = 1.0f;
     //public float maxSteerAngle = 30.0f;
 
+    public bool earSmallMode = true;
+
     public float downForce;
 
     public Vector3 _centerOfMass;
@@ -40,9 +42,12 @@ public class CarController : MonoBehaviour
 
     private Rigidbody carRb;
 
-    private Vector3 teleportPosition = new Vector3(-261.375f, 52.52f, 80.81799f);
-    private Quaternion teleportRotation = Quaternion.Euler(0f, 19.267f, 0f);
-    
+    private Vector3 jumpResetPos = new Vector3(-261.375f, 52.52f, 80.81799f);
+    private Quaternion jumpResetRot = Quaternion.Euler(0f, 19.267f, 0f);
+
+    private Vector3 gameResetPos = new Vector3(-563.8f, 39.19f, 111.9f);
+    private Quaternion gameResetRot = Quaternion.Euler(0f, -90f, 0f);
+
     void Start()
     {
         carRb = GetComponent<Rigidbody>();
@@ -61,7 +66,7 @@ public class CarController : MonoBehaviour
         Move();
         Steer();
         addDownForce();
-        Teleport();
+        JumpReset();
         StabilityControl();
     }
 
@@ -75,7 +80,14 @@ public class CarController : MonoBehaviour
         else if (webSocket)
         {
             moveInput = WebSocketInput.Instance.moveInput;
-            steerInput = WebSocketInput.Instance.steerInput;
+            if (earSmallMode)
+            {
+                steerInput = WebSocketInput.Instance.steerInputS;
+            } 
+            else
+            {
+                steerInput = WebSocketInput.Instance.steerInputL;
+            }
         }
         else
         {
@@ -92,7 +104,7 @@ public class CarController : MonoBehaviour
 
         foreach (var wheel in wheels)
         {
-            if (currentSpeedKmh < maxSpeedKmh || moveInput < 0f)
+            if (currentSpeedKmh < maxSpeedKmh)
             {
                 wheel.wheelCollider.motorTorque =
                     moveInput * 600 * maxAcceleration * Time.deltaTime;
@@ -140,17 +152,42 @@ public class CarController : MonoBehaviour
         }
     }
 
-    void Teleport()
+    void JumpReset()
     {
-        if (transform.position.y < 0f)
+        if (transform.position.y < 20f)
         {
-            transform.SetPositionAndRotation(teleportPosition, teleportRotation);
+            Teleport(jumpResetPos, jumpResetRot);
+        }
+    }
 
-            if (carRb != null)
+    //public void GameResetTele()
+    //{
+    //    Teleport(gameResetPos, gameResetRot);
+    //}
+
+    void switchEarMode()
+    {
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            if (earSmallMode)
             {
-                carRb.linearVelocity = Vector3.zero;
-                carRb.angularVelocity = Vector3.zero;
+                earSmallMode = false;
+            } 
+            else
+            {
+                earSmallMode = true;
             }
+        }
+    }
+    void Teleport(Vector3 teleportPosition, Quaternion teleportRotation)
+    {
+        transform.SetPositionAndRotation(teleportPosition, teleportRotation);
+
+        if (carRb != null)
+        {
+            carRb.linearVelocity = Vector3.zero;
+            carRb.angularVelocity = Vector3.zero;
+            carRb.Sleep();
         }
     }
 
