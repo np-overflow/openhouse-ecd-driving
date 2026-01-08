@@ -14,6 +14,12 @@ public class LapTimeManager : MonoBehaviour
     public GameObject secondBox;
     public GameObject msBox;
 
+    private void Start()
+    {
+        minuteCount = 0;
+        secondCount = 0;
+        msCount = 0;
+    }
 
     void Update()
     {

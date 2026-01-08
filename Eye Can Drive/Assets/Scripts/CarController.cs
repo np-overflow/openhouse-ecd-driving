@@ -58,6 +58,8 @@ public class CarController : MonoBehaviour
     void Update()
     {
         GetInputs();
+        switchEarMode();
+        toggleWebSocket();
         AnimatedWheels();
     }
 
@@ -67,7 +69,7 @@ public class CarController : MonoBehaviour
         Steer();
         addDownForce();
         JumpReset();
-        StabilityControl();
+        StabilityControl();    
     }
 
     void GetInputs()
@@ -179,6 +181,33 @@ public class CarController : MonoBehaviour
             }
         }
     }
+
+    void toggleWebSocket()
+    {
+        if (Input.GetKeyDown(KeyCode.O))
+        {
+            if (webSocket)
+            {
+                webSocket = false;
+            }
+            else
+            {
+                webSocket = true;
+            }
+        }
+    }
+
+    //void GetUnstuck()
+    //{
+    //    if (Input.GetKeyDown(KeyCode.Keypad9))
+    //    {
+    //        carRb.linearVelocity = Vector3.zero;
+    //        carRb.angularVelocity = Vector3.zero;
+    //        carRb.transform.Rotate(0, 90, 0);
+    //        carRb.AddForce(0, 500, 0);
+    //    }
+    //}
+
     void Teleport(Vector3 teleportPosition, Quaternion teleportRotation)
     {
         transform.SetPositionAndRotation(teleportPosition, teleportRotation);

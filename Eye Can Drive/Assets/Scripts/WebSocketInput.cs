@@ -20,7 +20,7 @@ public class WebSocketInput : MonoBehaviour
     public float steerInputL;
     public bool brake;
 
-    private WebSocket websocket;
+    public static WebSocket websocket;
 
     async void Awake()
     {
@@ -76,5 +76,10 @@ public class WebSocketInput : MonoBehaviour
     {
         if (websocket != null)
             await websocket.Close();
+    }
+
+    public static void CapturePhoto()
+    {
+        websocket.SendText("capture");
     }
 }
