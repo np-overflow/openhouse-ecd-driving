@@ -22,6 +22,7 @@ public class CarController : MonoBehaviour
 
     public bool webSocket = false;
     public bool manualStop = false;
+    public bool noEyes = false;
 
     public float maxAcceleration = 30.0f;
     public float maxSpeedKmh = 170f;
@@ -62,6 +63,7 @@ public class CarController : MonoBehaviour
         GetInputs();
         switchEarMode();
         toggleWebSocket();
+        noEyesMode();
         AnimatedWheels();
     }
 
@@ -71,7 +73,7 @@ public class CarController : MonoBehaviour
         Steer();
         addDownForce();
         JumpReset();
-        StabilityControl();    
+        StabilityControl();
     }
 
     void GetInputs()
@@ -84,7 +86,11 @@ public class CarController : MonoBehaviour
         else if (webSocket)
         {
             moveInput = WebSocketInput.Instance.moveInput;
-            if (earSmallMode)
+            if (noEyes)
+            {
+                steerInput = Input.GetAxis("Horizontal");
+            }
+            else if (earSmallMode)
             {
                 steerInput = WebSocketInput.Instance.steerInputS;
                 if (WebSocketInput.Instance.alertS == 1)
@@ -199,6 +205,23 @@ public class CarController : MonoBehaviour
         }
     }
 
+    void noEyesMode()
+    {
+        if (Input.GetKeyDown(KeyCode.Alpha0))
+        {
+            if (noEyes)
+            {
+                noEyes = false;
+                turnSensitivity = 0.7f;
+            }
+            else
+            {
+                noEyes = true;
+                turnSensitivity = 0.5f;
+            }
+        }
+    }
+
     void toggleWebSocket()
     {
         if (Input.GetKeyDown(KeyCode.O))
@@ -214,16 +237,6 @@ public class CarController : MonoBehaviour
         }
     }
 
-    //void GetUnstuck()
-    //{
-    //    if (Input.GetKeyDown(KeyCode.Keypad9))
-    //    {
-    //        carRb.linearVelocity = Vector3.zero;
-    //        carRb.angularVelocity = Vector3.zero;
-    //        carRb.transform.Rotate(0, 90, 0);
-    //        carRb.AddForce(0, 500, 0);
-    //    }
-    //}
 
     void Teleport(Vector3 teleportPosition, Quaternion teleportRotation)
     {

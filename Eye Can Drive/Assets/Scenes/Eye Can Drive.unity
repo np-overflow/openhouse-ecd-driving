@@ -2696,12 +2696,13 @@ MonoBehaviour:
   carLights: {fileID: 1668517521}
   webSocket: 0
   manualStop: 0
+  noEyes: 0
   maxAcceleration: 40
   maxSpeedKmh: 140
   currentSpeedKmh: 0
   radius: 6
   turnSensitivity: 0.7
-  earSmallMode: 1
+  earSmallMode: 0
   downForce: 0.6
   _centerOfMass: {x: 0, y: 0, z: 0}
   wheels:
