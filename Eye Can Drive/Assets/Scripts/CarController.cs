@@ -218,6 +218,7 @@ public class CarController : MonoBehaviour
             {
                 noEyes = true;
                 turnSensitivity = 0.5f;
+                carLights.turnOffLights();
             }
         }
     }
@@ -229,6 +230,7 @@ public class CarController : MonoBehaviour
             if (webSocket)
             {
                 webSocket = false;
+                carLights.turnOffLights();
             }
             else
             {
