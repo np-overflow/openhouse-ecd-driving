@@ -2701,7 +2701,7 @@ MonoBehaviour:
   maxSpeedKmh: 140
   currentSpeedKmh: 0
   radius: 6
-  turnSensitivity: 0.7
+  turnSensitivity: 0.5
   earSmallMode: 0
   downForce: 0.6
   _centerOfMass: {x: 0, y: 0, z: 0}
